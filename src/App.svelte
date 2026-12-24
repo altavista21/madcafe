@@ -1,19 +1,44 @@
 <script>
   let activeFilter = $state('Semua');
   let menuOpen = $state(false);
+  let cart = $state({});
+  let ticket = $state(null);
+  let nextQueueNumber = 1;
 
   const filters = ['Semua', 'Roti', 'Kue', 'Kopi', 'Teh'];
   const menuItems = [
-    { name: 'Butter Croissant', category: 'Roti', description: 'Pastry renyah dengan lapisan buttery.', price: 'Rp10.000', image: 'photo-1555507036-ab1f4038808a', alt: 'Croissant butter' },
-    { name: 'Fresh Daily Bread', category: 'Roti', description: 'Roti lembut untuk teman santai.', price: 'Rp12.000', image: 'photo-1509440159596-0249088772ff', alt: 'Roti artisan' },
-    { name: 'Chocolate Cake', category: 'Kue', description: 'Kue cokelat dengan rasa rich.', price: 'Rp28.000', image: 'photo-1578985545062-69928b1d9587', alt: 'Chocolate cake' },
-    { name: 'Sweet Treat', category: 'Kue', description: 'Manis lembut untuk mood yang baik.', price: 'Rp25.000', image: 'photo-1488477181946-6428a0291777', alt: 'Dessert cake' },
+    { name: 'Butter Croissant', category: 'Roti', description: 'Pastry renyah dengan lapisan buttery.', price: 'Rp10.000', amount: 10000, image: 'photo-1555507036-ab1f4038808a', alt: 'Croissant butter' },
+    { name: 'Fresh Daily Bread', category: 'Roti', description: 'Roti lembut untuk teman santai.', price: 'Rp12.000', amount: 12000, image: 'photo-1509440159596-0249088772ff', alt: 'Roti artisan' },
+    { name: 'Chocolate Cake', category: 'Kue', description: 'Kue cokelat dengan rasa rich.', price: 'Rp28.000', amount: 28000, image: 'photo-1578985545062-69928b1d9587', alt: 'Chocolate cake' },
+    { name: 'Sweet Treat', category: 'Kue', description: 'Manis lembut untuk mood yang baik.', price: 'Rp25.000', amount: 25000, amount: 25000, image: 'photo-1488477181946-6428a0291777', alt: 'Dessert cake' },
     { name: 'Cafe Latte', category: 'Kopi', description: 'Espresso dan susu creamy, hot / iced.', price: 'Rp25.000', image: 'photo-1509042239860-f550ce710b93', alt: 'Kopi latte' },
-    { name: 'Iced Coffee', category: 'Kopi', description: 'Kopi dingin untuk recharge harimu.', price: 'Rp22.000', image: 'photo-1461023058943-07fcbe16d735', alt: 'Iced coffee' },
-    { name: 'Classic Tea', category: 'Teh', description: 'Teh pilihan, disajikan panas / dingin.', price: 'Rp15.000', image: 'photo-1795782385215-fe356be906ac', alt: 'Teh hangat' },
-    { name: 'Fresh Iced Tea', category: 'Teh', description: 'Segar dan ringan, cocok kapan saja.', price: 'Rp18.000', image: 'photo-1556679343-c7306c1976bc', alt: 'Iced tea segar' }
+    { name: 'Iced Coffee', category: 'Kopi', description: 'Kopi dingin untuk recharge harimu.', price: 'Rp22.000', amount: 22000, image: 'photo-1461023058943-07fcbe16d735', alt: 'Iced coffee' },
+    { name: 'Classic Tea', category: 'Teh', description: 'Teh pilihan, disajikan panas / dingin.', price: 'Rp15.000', amount: 15000, image: 'photo-1795782385215-fe356be906ac', alt: 'Teh hangat' },
+    { name: 'Fresh Iced Tea', category: 'Teh', description: 'Segar dan ringan, cocok kapan saja.', price: 'Rp18.000', amount: 18000, image: 'photo-1556679343-c7306c1976bc', alt: 'Iced tea segar' }
   ];
   const visibleItems = $derived(activeFilter === 'Semua' ? menuItems : menuItems.filter(item => item.category === activeFilter));
+  const cartItems = $derived(menuItems.filter(item => (cart[item.name] ?? 0) > 0).map(item => ({ ...item, quantity: cart[item.name] })));
+  const cartTotal = $derived(cartItems.reduce((sum, item) => sum + item.amount * item.quantity, 0));
+  const cartCount = $derived(cartItems.reduce((sum, item) => sum + item.quantity, 0));
+  const rupiah = amount => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+  const addToCart = name => { cart = { ...cart, [name]: (cart[name] ?? 0) + 1 }; ticket = null; };
+  const removeFromCart = name => {
+    const updated = { ...cart };
+    if ((updated[name] ?? 0) <= 1) delete updated[name];
+    else updated[name] -= 1;
+    cart = updated;
+    ticket = null;
+  };
+  const orderAtCashier = () => {
+    if (cartCount === 0) return;
+    ticket = {
+      number: `A${String(nextQueueNumber).padStart(3, '0')}`,
+      items: cartItems.map(item => ({ name: item.name, quantity: item.quantity, amount: item.amount })),
+      total: cartTotal
+    };
+    nextQueueNumber += 1;
+    cart = {};
+  };
   const photo = (id, width = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
   const directions = 'https://www.google.com/maps/search/?api=1&query=Jl.+Jend.+Sudirman+No.+40+SCBD+Jakarta+Selatan';
   const mapEmbed = 'https://www.google.com/maps?q=Jl.%20Jend.%20Sudirman%20No.%2040%2C%20SCBD%2C%20Jakarta%20Selatan&output=embed';
@@ -75,10 +100,47 @@
         {#each visibleItems as item}
           <article class="overflow-hidden rounded-2xl border border-[#e9dcc0] bg-white transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_55px_rgba(64,40,25,.10)]">
             <img class="h-32 w-full object-cover sm:h-44" src={photo(item.image, 700)} alt={item.alt} loading="lazy" />
-            <div class="p-3 sm:p-4"><p class="text-[9px] font-bold uppercase tracking-[.14em] text-[#a87537]">{item.category}</p><h3 class="mt-1 font-display text-base font-bold sm:text-lg">{item.name}</h3><p class="mt-1 min-h-[42px] text-[10px] leading-5 text-cafe-muted sm:text-xs">{item.description}</p><p class="mt-3 text-xs font-bold sm:text-sm">{item.price}</p></div>
+            <div class="p-3 sm:p-4"><p class="text-[9px] font-bold uppercase tracking-[.14em] text-[#a87537]">{item.category}</p><h3 class="mt-1 font-display text-base font-bold sm:text-lg">{item.name}</h3><p class="mt-1 min-h-[42px] text-[10px] leading-5 text-cafe-muted sm:text-xs">{item.description}</p><p class="mt-3 text-xs font-bold sm:text-sm">{item.price}</p><button type="button" class="mt-3 inline-flex min-h-10 w-full items-center justify-center rounded-full bg-cafe px-3 text-[11px] font-bold text-[#fff9e8] transition hover:bg-cafe-soft" onclick={() => addToCart(item.name)}>Tambah ke Pesanan +</button></div>
           </article>
         {/each}
       </div>
+      <section class="mt-10 rounded-3xl border border-[#e9dcc0] bg-[#fffaf0] p-5 sm:p-7" aria-labelledby="cart-heading">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><p class="text-[10px] font-bold uppercase tracking-[.18em] text-[#98703c]">Pesanan kamu</p><h3 id="cart-heading" class="mt-1 font-display text-2xl font-bold">Keranjang menu</h3></div>
+          <span class="rounded-full bg-[#efe2c7] px-4 py-2 text-xs font-bold text-cafe">{cartCount} item</span>
+        </div>
+        {#if cartItems.length === 0}
+          <p class="mt-5 text-sm text-cafe-muted">Belum ada menu yang dipilih. Tekan “Tambah ke Pesanan” pada menu favoritmu.</p>
+        {:else}
+          <div class="mt-4 divide-y divide-[#e9dcc0]">
+            {#each cartItems as item}
+              <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div class="min-w-0 flex-1"><p class="text-sm font-bold">{item.name}</p><p class="mt-1 text-xs text-cafe-muted">{rupiah(item.amount)} × {item.quantity}</p></div>
+                <div class="flex items-center gap-2"><button type="button" class="min-h-10 min-w-10 rounded-full border border-[#cdb98d] text-lg" aria-label={'Kurangi ' + item.name} onclick={() => removeFromCart(item.name)}>−</button><span class="w-5 text-center text-sm font-bold">{item.quantity}</span><button type="button" class="min-h-10 min-w-10 rounded-full border border-[#cdb98d] text-lg" aria-label={'Tambah ' + item.name} onclick={() => addToCart(item.name)}>+</button></div>
+                <p class="w-full text-right text-sm font-bold sm:w-auto">{rupiah(item.amount * item.quantity)}</p>
+              </div>
+            {/each}
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-[#d9c8a7] pt-4"><span class="text-sm font-semibold">Total pembayaran</span><strong class="font-display text-2xl">{rupiah(cartTotal)}</strong></div>
+          <button type="button" class="mt-5 min-h-12 w-full rounded-full bg-cafe px-6 text-sm font-bold text-[#fff9e8] transition hover:bg-cafe-soft disabled:cursor-not-allowed disabled:opacity-50" disabled={cartCount === 0} onclick={orderAtCashier}>Pesan di Kasir</button>
+          <p class="mt-3 text-center text-[11px] leading-5 text-cafe-muted">Pesanan akan dibuatkan nomor antrean. Pembayaran dilakukan langsung di kasir menggunakan tunai atau QRIS.</p>
+        {/if}
+      </section>
+      {#if ticket}
+        <section class="mt-6 rounded-3xl border-2 border-dashed border-[#b68b4f] bg-[#fffaf0] p-6 text-center sm:p-8" aria-live="polite">
+          <p class="text-[10px] font-bold uppercase tracking-[.2em] text-[#98703c]">Tiket pesanan MadCafe</p>
+          <h3 class="mt-2 font-display text-3xl font-bold">Nomor Antrean</h3>
+          <p class="mt-2 font-display text-6xl font-bold tracking-wider text-[#a87537]">{ticket.number}</p>
+          <div class="mx-auto mt-5 max-w-md divide-y divide-[#e9dcc0] border-y border-[#e9dcc0] text-left">
+            {#each ticket.items as item}
+              <div class="flex justify-between gap-4 py-3 text-sm"><span>{item.name} × {item.quantity}</span><strong>{rupiah(item.amount * item.quantity)}</strong></div>
+            {/each}
+          </div>
+          <div class="mx-auto mt-4 flex max-w-md items-center justify-between gap-4"><span class="text-sm font-semibold">Total yang harus dibayar</span><strong class="font-display text-2xl">{rupiah(ticket.total)}</strong></div>
+          <p class="mt-5 text-sm font-semibold">Silakan tunjukkan nomor antrean ini kepada kasir.</p>
+          <p class="mt-1 text-xs text-cafe-muted">Pembayaran: tunai atau QRIS di kasir.</p>
+        </section>
+      {/if}
       <p class="mt-6 text-center text-[11px] text-[#887762]">*Harga dan pilihan menu di atas merupakan contoh awal. Silakan konfirmasi sebelum dipublikasikan.</p>
     </div>
   </section>
