@@ -1,108 +1,17 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8edc8">
-  <meta name="description" content="MadCafe menyajikan roti fresh, kue, kopi, dan teh panas maupun dingin. Dine in atau takeaway di SCBD, Jakarta Selatan.">
-  <title>MadCafe — Fresh Bakes, Good Days</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--cream:#fbf4dc;--butter:#f5e4a7;--butter2:#f8edc8;--brown:#402819;--brown2:#65452f;--muted:#806d59;--white:#fffdf6;--line:#e9dcc0;--shadow:0 18px 55px rgba(64,40,25,.10)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--brown);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-    .topline{background:var(--brown);color:#fff4d6;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.08em}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,253,246,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,220,192,.8)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:'Playfair Display',serif;font-size:29px;font-weight:800;letter-spacing:-1.5px}.brand span{color:#a87537}.navlinks{display:flex;gap:30px;font-size:13px;font-weight:700;color:var(--brown2)}.navlinks a:hover{color:#a87537}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 21px;background:var(--brown);color:#fff9e8;font-weight:700;font-size:13px;transition:.2s;cursor:pointer}.nav-cta:hover,.btn:hover{background:#76502f;transform:translateY(-2px)}.menu-toggle{display:none;background:none;border:0;color:var(--brown);font-size:26px}
-    .hero{background:var(--butter2);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px;padding:76px 0 82px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;font-weight:700;color:#98703c}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,76px);line-height:1.03;letter-spacing:-2.8px;margin:17px 0 20px;max-width:570px}.hero h1 em{font-style:normal;color:#a87537}.hero p{max-width:450px;color:#715b45;font-size:16px;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn.light{background:transparent;border:1px solid #cdb98d;color:var(--brown)}.hero-note{display:flex;align-items:center;gap:10px;margin-top:27px;font-size:12px;color:#806d59}.hero-note b{color:var(--brown)}.hero-photo{position:relative}.hero-photo img{width:100%;height:510px;object-fit:cover;border-radius:48% 48% 18px 18px;box-shadow:var(--shadow)}.photo-tag{position:absolute;bottom:24px;left:-24px;background:var(--white);padding:16px 20px;border-radius:15px;box-shadow:var(--shadow);font-size:12px}.photo-tag strong{display:block;font-family:'Playfair Display',serif;font-size:20px}
-    section{padding:88px 0}.section-head{text-align:center;max-width:620px;margin:0 auto 38px}.section-head .eyebrow{margin-bottom:9px}.section-head h2{font:700 clamp(34px,4vw,48px)/1.12 'Playfair Display',serif;letter-spacing:-1.2px;margin:0 0 12px}.section-head p{color:var(--muted);margin:0;font-size:14px}
-    .menu-section{background:#fffdf7}.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 30px}.filter{padding:10px 18px;border:1px solid var(--line);background:transparent;border-radius:99px;color:var(--brown2);font:600 12px 'DM Sans';cursor:pointer}.filter.active,.filter:hover{background:var(--brown);color:#fff5dc;border-color:var(--brown)}.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.menu-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;transition:.2s}.menu-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.menu-card img{height:175px;width:100%;object-fit:cover;background:var(--butter2)}.menu-info{padding:16px}.menu-info small{color:#a87537;text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:700}.menu-info h3{font:700 18px 'Playfair Display',serif;margin:5px 0 4px}.menu-info p{font-size:11px;color:var(--muted);margin:0 0 12px;min-height:34px}.price{font-weight:700;font-size:14px}.price span{font-size:10px;font-weight:500;color:#9b8b77}.menu-foot{text-align:center;color:#887762;font-size:11px;margin:24px 0 0}
-    .story{background:var(--cream)}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.story-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.story-images img{width:100%;height:250px;object-fit:cover;border-radius:16px}.story-images img:last-child{margin-top:45px}.story-copy h2{font:700 46px/1.12 'Playfair Display',serif;letter-spacing:-1.5px;margin:12px 0 18px}.story-copy p{color:#735e49;font-size:14px}.mini-points{display:flex;gap:22px;margin-top:25px;flex-wrap:wrap}.mini-points b{display:block;font:700 21px 'Playfair Display',serif}.mini-points span{font-size:11px;color:var(--muted)}
-    .order-section{background:var(--brown);color:#fff4d9}.order-section .section-head p{color:#d2bea0}.order-section .eyebrow{color:#e0bd78}.order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.order-card{border:1px solid rgba(255,244,217,.2);padding:25px;border-radius:16px;background:rgba(255,255,255,.04)}.order-card .symbol{font:700 25px 'Playfair Display',serif;color:#edcf8c}.order-card h3{font:700 20px 'Playfair Display',serif;margin:9px 0 5px}.order-card p{font-size:12px;color:#d2bea0;margin:0}.service-strip{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}.service-strip span{border:1px solid rgba(255,244,217,.25);padding:9px 15px;border-radius:99px;font-size:11px;color:#f4e4c3}
-    .visit{background:var(--white)}.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}.visit h2{font:700 43px/1.12 'Playfair Display',serif;margin:10px 0 15px}.visit p{color:var(--muted);font-size:14px}.address{font-weight:700;color:var(--brown)!important;margin:20px 0 6px}.map{border:0;width:100%;height:340px;border-radius:18px;filter:sepia(.12)}.visit-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
-    footer{background:#2d1c12;color:#e9d9b9;padding:35px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-brand{font:700 25px 'Playfair Display',serif;color:#fff2d0}.footer-row p{font-size:11px;color:#bca98a;margin:4px 0 0}.footer-links{display:flex;gap:18px;font-size:11px}.copyright{text-align:center;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:25px;color:#a99474;font-size:10px}
-    @media(max-width:900px){.hero-grid{gap:30px}.hero-photo img{height:430px}.menu-grid{grid-template-columns:repeat(2,1fr)}.story-grid{gap:35px}.story-copy h2{font-size:39px}}
-    @media(max-width:640px){.wrap{width:min(100% - 30px,500px)}.topline{font-size:10px}.nav{height:66px}.brand{font-size:26px}.menu-toggle{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--white);padding:20px 24px 24px;flex-direction:column;gap:17px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.hero-grid{grid-template-columns:1fr;padding:54px 0 55px;gap:38px}.hero h1{font-size:54px}.hero p{font-size:14px}.hero-photo{padding:0 12px 0 24px}.hero-photo img{height:370px}.photo-tag{left:0;bottom:15px}.hero-note{font-size:10px}section{padding:66px 0}.section-head{margin-bottom:28px}.section-head h2{font-size:37px}.menu-grid{gap:11px}.menu-card img{height:132px}.menu-info{padding:12px}.menu-info h3{font-size:16px}.menu-info p{font-size:10px;min-height:42px}.price{font-size:13px}.story-grid,.visit-grid{grid-template-columns:1fr;gap:30px}.story-images img{height:190px}.story-images img:last-child{margin-top:25px}.story-copy h2,.visit h2{font-size:38px}.order-grid{grid-template-columns:1fr;gap:10px}.order-card{padding:19px}.map{height:280px}.footer-row{align-items:flex-start;flex-direction:column}}
-  </style>
-</head>
-<body>
-  <div class="topline">A LITTLE WARMTH IN EVERY BITE · SCBD, JAKARTA</div>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="MadCafe beranda">Mad<span>Cafe</span>.</a>
-      <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
-      <nav class="navlinks" aria-label="Navigasi utama">
-        <a href="#menu">Menu</a><a href="#story">Cerita Kami</a><a href="#order">Cara Pesan</a><a href="#visit">Lokasi</a>
-      </nav>
-      <a class="nav-cta" href="#menu">Jelajahi Menu ↗</a>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Bakery · Coffee · Tea</div>
-          <h1>Fresh bakes.<br><em>Good days.</em></h1>
-          <p>Tempat singgah untuk roti hangat, kue yang bikin senyum, dan kopi favoritmu. Dibuat untuk menemani jeda kecil di tengah hari.</p>
-          <div class="hero-actions"><a class="btn" href="#menu">Lihat Menu</a><a class="btn light" href="#visit">Temukan Kami</a></div>
-          <div class="hero-note"><b>ROTI MULAI 10K</b><span>·</span><span>Dine in & takeaway</span></div>
-        </div>
-        <div class="hero-photo">
-          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=88" alt="Aneka pastry dan croissant yang baru dipanggang" fetchpriority="high">
-          <div class="photo-tag"><strong>Made for your moment.</strong>Freshly baked, every day.</div>
-        </div>
-      </div>
-    </section>
-    <section class="menu-section" id="menu">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Something delicious</div><h2>Temukan favoritmu.</h2><p>Dari gigitan pertama sampai tegukan terakhir, selalu ada yang pas untuk harimu.</p></div>
-        <div class="filters" role="group" aria-label="Filter kategori menu">
-          <button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="roti">Roti</button><button class="filter" data-filter="kue">Kue</button><button class="filter" data-filter="kopi">Kopi</button><button class="filter" data-filter="teh">Teh</button>
-        </div>
-        <div class="menu-grid">
-          <article class="menu-card" data-category="roti"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85" alt="Croissant butter" loading="lazy"><div class="menu-info"><small>Roti</small><h3>Butter Croissant</h3><p>Pastry renyah dengan lapisan buttery.</p><div class="price">Rp10.000 <span>mulai dari</span></div></div></article>
-          <article class="menu-card" data-category="roti"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85" alt="Roti artisan" loading="lazy"><div class="menu-info"><small>Roti</small><h3>Fresh Daily Bread</h3><p>Roti lembut untuk teman santai.</p><div class="price">Rp12.000</div></div></article>
-          <article class="menu-card" data-category="kue"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Chocolate cake" loading="lazy"><div class="menu-info"><small>Kue</small><h3>Chocolate Cake</h3><p>Kue cokelat dengan rasa rich.</p><div class="price">Rp28.000</div></div></article>
-          <article class="menu-card" data-category="kue"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Dessert cake" loading="lazy"><div class="menu-info"><small>Kue</small><h3>Sweet Treat</h3><p>Manis lembut untuk mood yang baik.</p><div class="price">Rp25.000</div></div></article>
-          <article class="menu-card" data-category="kopi"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85" alt="Kopi espresso dengan latte art" loading="lazy"><div class="menu-info"><small>Kopi</small><h3>Cafe Latte</h3><p>Espresso dan susu creamy, hot / iced.</p><div class="price">Rp25.000</div></div></article>
-          <article class="menu-card" data-category="kopi"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85" alt="Iced coffee" loading="lazy"><div class="menu-info"><small>Kopi</small><h3>Iced Coffee</h3><p>Kopi dingin untuk recharge harimu.</p><div class="price">Rp22.000</div></div></article>
-          <article class="menu-card" data-category="teh"><img src="https://images.unsplash.com/photo-1544787219-7f47afb76574?auto=format&fit=crop&w=700&q=85" alt="Teh hangat dalam cangkir" loading="lazy"><div class="menu-info"><small>Teh</small><h3>Classic Tea</h3><p>Teh pilihan, disajikan panas / dingin.</p><div class="price">Rp15.000</div></div></article>
-          <article class="menu-card" data-category="teh"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=85" alt="Iced tea segar" loading="lazy"><div class="menu-info"><small>Teh</small><h3>Fresh Iced Tea</h3><p>Segar dan ringan, cocok kapan saja.</p><div class="price">Rp18.000</div></div></article>
-        </div>
-        <p class="menu-foot">*Harga dan pilihan menu di atas merupakan contoh awal. Silakan konfirmasi sebelum dipublikasikan.</p>
-      </div>
-    </section>
-    <section class="story" id="story">
-      <div class="wrap story-grid">
-        <div class="story-images"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=85" alt="Barista menyiapkan kopi" loading="lazy"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=85" alt="Suasana interior coffee shop" loading="lazy"></div>
-        <div class="story-copy"><div class="eyebrow">Your everyday pause</div><h2>Ruang kecil untuk menikmati hari.</h2><p>MadCafe hadir untuk menemani rutinitasmu dengan pilihan roti, kue, kopi, dan teh. Mampir untuk menikmati suasana, atau bawa pulang sesuatu yang enak.</p><p>Datang sendiri, bertemu teman, atau sekadar mengambil kopi sebelum kembali beraktivitas. You're always welcome here.</p><div class="mini-points"><div><b>Fresh</b><span>Bakery favorites</span></div><div><b>Warm</b><span>Cozy moments</span></div><div><b>Easy</b><span>Dine in / takeaway</span></div></div></div>
-      </div>
-    </section>
-    <section class="order-section" id="order">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Easy does it</div><h2>Ngopi di sini, atau pesan dari mana saja.</h2><p>Pilih cara yang paling nyaman buatmu. Tinggal lengkapi tautan toko resmi sebelum website tayang.</p></div>
-        <div class="order-grid">
-          <div class="order-card"><div class="symbol">01 /</div><h3>GrabFood</h3><p>Pesan menu MadCafe lewat GrabFood. Tautan toko resmi perlu ditambahkan.</p></div>
-          <div class="order-card"><div class="symbol">02 /</div><h3>GoFood</h3><p>Temukan MadCafe di GoFood. Tautan toko resmi perlu ditambahkan.</p></div>
-          <div class="order-card"><div class="symbol">03 /</div><h3>ShopeeFood</h3><p>Order favoritmu lewat ShopeeFood. Tautan toko resmi perlu ditambahkan.</p></div>
-        </div>
-        <div class="service-strip"><span>✓ Dine In</span><span>✓ Take Away</span><span>✓ Cash</span><span>✓ QRIS</span><span>✓ Hot & Iced</span></div>
-      </div>
-    </section>
-    <section class="visit" id="visit">
-      <div class="wrap visit-grid">
-        <div><div class="eyebrow">Come say hello</div><h2>Temui kami di SCBD.</h2><p class="address">Jl. Jend. Sudirman No. 40, SCBD,<br>Jakarta Selatan</p><p>Mampir untuk dine in atau ambil pesananmu untuk dinikmati di perjalanan.</p><div class="visit-actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jl.+Jend.+Sudirman+No.+40+SCBD+Jakarta+Selatan" target="_blank" rel="noopener">Petunjuk Arah ↗</a><a class="btn light" href="#order">Cara Pesan</a></div></div>
-        <iframe class="map" title="Peta lokasi MadCafe di SCBD Jakarta Selatan" loading="lazy" src="https://www.google.com/maps?q=Jl.%20Jend.%20Sudirman%20No.%2040%2C%20SCBD%2C%20Jakarta%20Selatan&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </section>
-  </main>
-  <footer><div class="wrap"><div class="footer-row"><div><div class="footer-brand">MadCafe.</div><p>Fresh bakes. Good days. Made with warmth.</p></div><div class="footer-links"><a href="#menu">Menu</a><a href="#order">Order</a><a href="#visit">Lokasi</a></div></div><div class="copyright">© <span id="year"></span> MadCafe. All rights reserved.</div></div></footer>
-  <script>
-    const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.navlinks');
-    toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});
-    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
-    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.menu-card').forEach(card=>{card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter})}));
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8edc8" />
+    <meta name="description" content="MadCafe menyajikan roti fresh, kue, kopi, dan teh panas maupun dingin. Dine in atau takeaway di SCBD, Jakarta Selatan." />
+    <title>MadCafe — Fresh Bakes, Good Days</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
