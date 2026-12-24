@@ -1,17 +1,29 @@
 <script>
+  import { onMount } from 'svelte';
   let activeFilter = $state('Semua');
   let menuOpen = $state(false);
   let cart = $state({});
   let ticket = $state(null);
   let nextQueueNumber = 1;
+  const queueStorageKey = 'madcafe_queue_state';
+
+  onMount(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(queueStorageKey) || '{}');
+      if (Number.isInteger(saved.nextQueueNumber) && saved.nextQueueNumber > 0) nextQueueNumber = saved.nextQueueNumber;
+      if (saved.ticket && typeof saved.ticket.number === 'string' && Array.isArray(saved.ticket.items) && Number.isFinite(saved.ticket.total)) ticket = saved.ticket;
+    } catch {
+      localStorage.removeItem(queueStorageKey);
+    }
+  });
 
   const filters = ['Semua', 'Roti', 'Kue', 'Kopi', 'Teh'];
   const menuItems = [
     { name: 'Butter Croissant', category: 'Roti', description: 'Pastry renyah dengan lapisan buttery.', price: 'Rp10.000', amount: 10000, image: 'photo-1555507036-ab1f4038808a', alt: 'Croissant butter' },
     { name: 'Fresh Daily Bread', category: 'Roti', description: 'Roti lembut untuk teman santai.', price: 'Rp12.000', amount: 12000, image: 'photo-1509440159596-0249088772ff', alt: 'Roti artisan' },
     { name: 'Chocolate Cake', category: 'Kue', description: 'Kue cokelat dengan rasa rich.', price: 'Rp28.000', amount: 28000, image: 'photo-1578985545062-69928b1d9587', alt: 'Chocolate cake' },
-    { name: 'Sweet Treat', category: 'Kue', description: 'Manis lembut untuk mood yang baik.', price: 'Rp25.000', amount: 25000, amount: 25000, image: 'photo-1488477181946-6428a0291777', alt: 'Dessert cake' },
-    { name: 'Cafe Latte', category: 'Kopi', description: 'Espresso dan susu creamy, hot / iced.', price: 'Rp25.000', image: 'photo-1509042239860-f550ce710b93', alt: 'Kopi latte' },
+    { name: 'Sweet Treat', category: 'Kue', description: 'Manis lembut untuk mood yang baik.', price: 'Rp25.000', amount: 25000, image: 'photo-1488477181946-6428a0291777', alt: 'Dessert cake' },
+    { name: 'Cafe Latte', category: 'Kopi', description: 'Espresso dan susu creamy, hot / iced.', price: 'Rp25.000', amount: 25000, image: 'photo-1509042239860-f550ce710b93', alt: 'Kopi latte' },
     { name: 'Iced Coffee', category: 'Kopi', description: 'Kopi dingin untuk recharge harimu.', price: 'Rp22.000', amount: 22000, image: 'photo-1461023058943-07fcbe16d735', alt: 'Iced coffee' },
     { name: 'Classic Tea', category: 'Teh', description: 'Teh pilihan, disajikan panas / dingin.', price: 'Rp15.000', amount: 15000, image: 'photo-1795782385215-fe356be906ac', alt: 'Teh hangat' },
     { name: 'Fresh Iced Tea', category: 'Teh', description: 'Segar dan ringan, cocok kapan saja.', price: 'Rp18.000', amount: 18000, image: 'photo-1556679343-c7306c1976bc', alt: 'Iced tea segar' }
@@ -37,6 +49,11 @@
       total: cartTotal
     };
     nextQueueNumber += 1;
+    try {
+      localStorage.setItem(queueStorageKey, JSON.stringify({ nextQueueNumber, ticket }));
+    } catch {
+      // Queue still works for this session if browser storage is unavailable.
+    }
     cart = {};
   };
   const photo = (id, width = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
