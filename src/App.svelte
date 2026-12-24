@@ -10,7 +10,7 @@
     { name: 'Sweet Treat', category: 'Kue', description: 'Manis lembut untuk mood yang baik.', price: 'Rp25.000', image: 'photo-1488477181946-6428a0291777', alt: 'Dessert cake' },
     { name: 'Cafe Latte', category: 'Kopi', description: 'Espresso dan susu creamy, hot / iced.', price: 'Rp25.000', image: 'photo-1509042239860-f550ce710b93', alt: 'Kopi latte' },
     { name: 'Iced Coffee', category: 'Kopi', description: 'Kopi dingin untuk recharge harimu.', price: 'Rp22.000', image: 'photo-1461023058943-07fcbe16d735', alt: 'Iced coffee' },
-    { name: 'Classic Tea', category: 'Teh', description: 'Teh pilihan, disajikan panas / dingin.', price: 'Rp15.000', image: 'photo-1733786592545-ad8bc10b5df1', alt: 'Teh hangat' },
+    { name: 'Classic Tea', category: 'Teh', description: 'Teh pilihan, disajikan panas / dingin.', price: 'Rp15.000', image: 'photo-1795782385215-fe356be906ac', alt: 'Teh hangat' },
     { name: 'Fresh Iced Tea', category: 'Teh', description: 'Segar dan ringan, cocok kapan saja.', price: 'Rp18.000', image: 'photo-1556679343-c7306c1976bc', alt: 'Iced tea segar' }
   ];
   const visibleItems = $derived(activeFilter === 'Semua' ? menuItems : menuItems.filter(item => item.category === activeFilter));
